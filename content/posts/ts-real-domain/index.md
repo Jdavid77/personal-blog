@@ -9,7 +9,7 @@ heroStyle = "background"
 layoutBackgroundHeaderSpace = false
 +++
 
-If you are like me — someone who loves Tailscale but refuses to accept `bat-triceratops.ts.net` as a legitimate way to access my own Kubernetes services — this might be the solution for you. No MagicDNS hacks, no per-service Tailscale nodes. Just your real domain, working identically as if you were on your LAN.
+If you are like me - someone who loves Tailscale but refuses to accept `bat-triceratops.ts.net` as a legitimate way to access my own Kubernetes services - this might be the solution for you. No MagicDNS hacks, no per-service Tailscale nodes. Just your real domain, working identically as if you were on your LAN.
 
 ---
 
