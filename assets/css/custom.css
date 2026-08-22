@@ -1,3 +1,7 @@
 .article-content.max-w-prose {
   max-width: 90ch;
 }
+
+#hero-background img {
+  opacity: 0.3;
+}

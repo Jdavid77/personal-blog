@@ -4,6 +4,9 @@ draft = false
 title = 'GitHub PR Hygiene, Measured with OpenTelemetry'
 showTableOfContents = true
 tags = ["opentelemetry", "observability", "kubernetes", "github"]
+showHero = true
+heroStyle = "background"
+layoutBackgroundHeaderSpace = false
 +++
 
 ## The Problem
@@ -12,21 +15,21 @@ Yes, I run Renovate to automatically update my repository dependencies. Yes, PR'
 
 **The problem is the major updates**. These ones don't auto-merge. Renovate keeps bumping the version on the same PR until you merge it. Leave it open long enough and you're no longer merging v2 to v3 — you're merging v2 to v4, skipping whatever broke in between. That, combined with random experimental branches, means things could pile up fast.
 
-I wanted a monitoring solution that answered two questions instantly: 
+I wanted a monitoring solution that answered two questions instantly:
 
 - *What PR's / Branches are currently open?*
 - *How long has it been open?*
 
-And yes, an AI agent could also do this job but that would imply me setting up more stuff and I still don't trust AI enough to merge major updates.
+And yes, an AI agent could also do the job but that would imply me setting up more stuff and I still don't trust AI enough to merge major updates.
 
 ---
 
-## The Stack
+## Prerequisites
 
-- **OpenTelemetry Collector**: I'm using the OpenTelemetry Operator, which includes a CR for the collector
-- **Prometheus**: for scraping metrics
-- **Grafana**: for dashboard visualization
-- **External Secrets Operator**: to generate GitHub access tokens via a GitHub App
+- **OpenTelemetry Operator** - Make use of the Collector CR
+- **Prometheus** - for metrics scraping
+- **Grafana** - for dashboard visualization
+- **External Secrets Operator** - for GitHub App token generation
 
 ---
 
