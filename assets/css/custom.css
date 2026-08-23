@@ -10,7 +10,17 @@ body {
 }
 
 header nav a {
-  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+}
+
+header nav a span {
+  font-size: 1rem !important;
+}
+
+header nav a span.active {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 1px;
 }
 
 code, pre, kbd {

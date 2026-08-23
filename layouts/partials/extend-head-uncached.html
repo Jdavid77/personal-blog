@@ -1,0 +1,16 @@
+<script>
+  (function () {
+    var mainmenu = document.querySelector(".main-menu");
+    if (!mainmenu) return;
+    var path = window.location.pathname;
+    mainmenu.querySelectorAll("a").forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (!href || href === "/") return;
+      if (path === href || path.startsWith(href)) {
+        link.querySelectorAll("span").forEach(function (el) {
+          el.classList.add("active");
+        });
+      }
+    });
+  })();
+</script>
