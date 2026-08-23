@@ -58,9 +58,9 @@ spec:
         key: /github/your-app-pem
 ```
 
-1. Set Permissions for the Github App. For this setup, `Pull Requests` and `Contents` at the Repository Level should have `Read` permissions
-1. Install the App on your repository/org of choice and retrieve the **Installation ID** (usually sitting in the URL)
-1. Setup the remaining manifests
+3. Set Permissions for the Github App. For this setup, `Pull Requests` and `Contents` at the Repository Level should have `Read` permissions
+4. Install the App on your repository/org of choice and retrieve the **Installation ID** (usually sitting in the URL)
+5. Setup the remaining manifests
 
 ```yaml
 apiVersion: generators.external-secrets.io/v1alpha1
