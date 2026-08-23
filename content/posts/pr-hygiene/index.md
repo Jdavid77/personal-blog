@@ -266,3 +266,4 @@ spec:
 
 - [ESO GithubAccessToken generator](https://external-secrets.io/latest/api/generator/github/)
 - [OpenTelemetry GitHub receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/githubreceiver)
+- [Dashboard Gist](https://gist.github.com/Jdavid77/9a879a5994e3294d78c48375c7e12707)
