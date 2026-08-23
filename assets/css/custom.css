@@ -32,13 +32,25 @@ code, pre, kbd {
   max-width: 90ch;
 }
 
-#hero-background img {
-  opacity: 0.3;
+body {
+  background-image: url('/background.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: -1;
 }
 
 .article-link--card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 12px;
   overflow: hidden;
 }
