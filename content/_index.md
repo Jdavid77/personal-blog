@@ -1,5 +1,13 @@
 +++
-title = 'Home'
-+++
+title = "Kubernetes, GitOps, and other things I can't stop tinkering with"
+heroCaption = "Made with Hugo"
 
-DevOps Engineer based in Madeira Island, Portugal. Strong focus on Kubernetes security, Infrastructure-as-Code and platform reliability. Big Home-Lab enthusiast.
+[[heroButtons]]
+  label = "Read posts"
+  url = "/posts/"
+
+[[heroButtons]]
+  label = "About me"
+  url = "/about/"
+  style = "outline"
++++

@@ -1,11 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
+}
+
+.toc {
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+header nav a {
+  font-weight: 700;
 }
 
 code, pre, kbd {
   font-family: 'JetBrains Mono', monospace;
+}
+
+.landing-rise.landing-rise-1 {
+  font-size: 2.75rem !important;
+  line-height: 1.1 !important;
+}
+
+@media (min-width: 640px) {
+  .landing-rise.landing-rise-1 {
+    font-size: 3.5rem !important;
+  }
 }
 
 .article-content.max-w-prose {
@@ -16,14 +36,14 @@ code, pre, kbd {
   opacity: 0.3;
 }
 
-article {
+.article-link--card {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 12px;
   overflow: hidden;
 }
 
-article:hover {
+.article-link--card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }

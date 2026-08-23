@@ -13,6 +13,7 @@ title = "João Nóbrega"
 
 [params.author]
   name = "João Nóbrega"
+  image = "avatar.jpeg"
   email = "johnynobrega17@gmail.com"
   headline = "DevOps Engineer"
   bio = "Writing about Kubernetes, cloud infrastructure, and automation."
