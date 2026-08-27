@@ -217,7 +217,7 @@ The **actual fix**: mount the secret as a file and point the auth extension at i
 
 My good friend Claude Code came up with a decent visualization dashboard for this:
 
-![Grafana dashboard showing open PRs, active branches, oldest PR age, and average time to merge](dashboard.png)
+{{< figure src="dashboard.png" alt="Grafana dashboard showing open PRs, active branches, oldest PR age, and average time to merge" class="post-img" >}}
 
 `Open PR's` turns yellow at 5 and red at 15. The `Oldest open PR` panel and the age columns in both tables share one scale:
 
