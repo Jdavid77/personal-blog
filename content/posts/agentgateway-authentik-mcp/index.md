@@ -138,16 +138,16 @@ apiVersion: v1
 kind: Service
 metadata:
   name: kubernetes-mcp
-  namespace: automation
+  namespace: ai
 spec:
   ...
   ipFamilies:
   - IPv4
   ipFamilyPolicy: SingleStack
   ports:
-  # If you're not using kcmp , make sure to define
+  # If you're not using kmcp, make sure to define
   # `appProtocol: agentgateway.dev/mcp` in your service manually
-  # kcmp sets this automatically
+  # kmcp sets this automatically
   - appProtocol: "kgateway.dev/mcp"
     name: http
     port: 8080
@@ -245,7 +245,7 @@ resource "authentik_provider_oauth2" "agentgateway-mcp" {
 
 resource "authentik_application" "agentgateway-mcp" {
   name              = "agentgateway-mcp"
-  slug              = "agentgateway MCP"
+  slug              = "agentgateway-mcp"
   protocol_provider = authentik_provider_oauth2.agentgateway-mcp.id
   group             = "AI"
   meta_icon         = "<logo-image-url-address-here>"
@@ -447,6 +447,8 @@ When the MCP client connects for the first time:
 1. Normally a browser would open here, the user logs in with a PKCE challenge, and the code gets exchanged for a token. To skip the browser and actually see the exchange, we'll use a service account with the `client credentials` grant instead. Either way the result is a signed JWT with the user's groups.
 
    ```shell
+   #!/bin/bash
+
    # Create a Service Account 
    # in the Authentik UI 
    # and note its token and username
