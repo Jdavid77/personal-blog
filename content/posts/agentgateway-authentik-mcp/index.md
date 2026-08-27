@@ -11,7 +11,7 @@ layoutBackgroundHeaderSpace = false
 
 ## The Problem
 
-As we all know by now, MCP servers give AI agents access to tools. I do think the case for MCP servers still holds if you want a controlled, observable and secure environment. The issue is authentication. MCP has none built in, so the moment you expose a server outside your cluster, anyone who can reach the endpoint can use it.
+MCP servers give AI agents access to tools. I do think the case for MCP servers still holds if you want a controlled, observable and secure environment. The issue is authentication. MCP has none built in, so the moment you expose a server outside your cluster, anyone who can reach the endpoint can use it.
 
 
 Most IdPs don't comply with the MCP auth specification out of the box and don't expose resource and authorization server metadata in a format an MCP client expects.
@@ -36,7 +36,7 @@ Skipping kmcp completely is totally valid here. Helm charts and plain manifests 
 
 ## Step 1: Setup the MCP Server
 
-This tutorial uses a basic [Kubernetes MCP](https://github.com/containers/kubernetes-mcp-server) server. It uses the default `view` ClusterRole to give read-only permissions to a dedicated service account. The `MCPServer` CR manages the lifecycle of the MCP server.
+This tutorial uses a basic [Kubernetes MCP](https://github.com/containers/kubernetes-mcp-server) server. It uses the default `view` ClusterRole to give read-only permissions to a dedicated service account. The `MCPServer` CR handles the MCP server lifecycle.
 
 ```yaml
 apiVersion: v1
@@ -158,7 +158,7 @@ spec:
 ```
 
 > [!TIP]
-> If you're not using kmcp, set `appProtocol: agentgateway.dev/mcp` on your Service manually — AgentGateway won't recognize the backend without it.
+> If you're not using kmcp, set `appProtocol: agentgateway.dev/mcp` on your Service manually - AgentGateway won't recognize the backend without it.
 
 Then create an `AgentgatewayBackend` to register the MCP server with AgentGateway:
 
@@ -277,7 +277,7 @@ output "client_id" {
 
 ## Step 3: Configure the AgentgatewayPolicy
 
-To enforce authentication and authorization for the MCP backend, apply an `AgentgatewayPolicy`. AgentGateway has a native Authentik provider that serves authorization metadata from authentik’s OpenID Connect discovery document. The policy will also validate tokens that Authentik issues
+To enforce authentication and authorization for the MCP backend, apply an `AgentgatewayPolicy`. AgentGateway has a native Authentik provider that serves authorization metadata from authentik’s OpenID Connect discovery document. The policy will also validate tokens that Authentik issues.
 
 ```yaml
 apiVersion: agentgateway.dev/v1alpha1
@@ -443,7 +443,7 @@ When the MCP client connects for the first time:
    # 2051528611197305076177514453470682966907521782151600457328389209128896650981937688282404173261494
    ```
 
-1. Normally a browser would open here, the user logs in with a PKCE challenge, and the code gets exchanged for a token. To skip the browser and actually see the exchange, we'll use a service account with the `client credentials` grant instead. Either way the result is a signed JWT with the user's groups.
+1. Normally a browser would open here, the user logs in with a PKCE challenge, and the code gets exchanged for a token. To skip the browser and actually see the exchange, we'll use a service account with the `client credentials` grant instead. Either way, the result is a signed JWT with the user's groups.
 
    ```shell
    #!/bin/bash
