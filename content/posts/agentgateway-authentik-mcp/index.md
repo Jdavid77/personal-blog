@@ -25,7 +25,7 @@ This post covers that setup using **AgentGateway** as the gateway and **Authenti
 ## Prerequisites
 
 - [**AgentGateway**](https://agentgateway.dev/): Assuming you already have your Gateway API set up with an SSL certificate attached to it
-- [**Authentik**](https://goauthentik.io/): The identity provider for this tutorial
+- [**Authentik**](https://goauthentik.io/): The identity provider for this tutorial. Assuming you already have it installed
 - [**kmcp controller**](https://kagent.dev/docs/kmcp/deploy/install-controller/): (Optional) Deploys MCP servers via the `MCPServer` CRD
 - **Agentic Harness**: Using Claude Code for this example
 - **Terraform**: (Optional) to create the OAuth Resources
@@ -276,7 +276,7 @@ output "client_id" {
 
 ## Step 3: Configure the AgentgatewayPolicy
 
-To enforce authentication and authorization for the MCP backend, apply an `AgentgatewayPolicy`. The policy validates tokens that Authentik issues.
+To enforce authentication and authorization for the MCP backend, apply an `AgentgatewayPolicy`. AgentGateway has a native Authentik provider that serves authorization metadata from authentik’s OpenID Connect discovery document. The policy will also validate tokens that Authentik issues
 
 ```yaml
 apiVersion: agentgateway.dev/v1alpha1
