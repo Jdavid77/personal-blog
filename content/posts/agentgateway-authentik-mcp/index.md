@@ -11,7 +11,7 @@ layoutBackgroundHeaderSpace = false
 
 ## The Problem
 
-MCP servers give AI agents access to tools. I do think the case for MCP servers still holds if you want a controlled, observable and secure environment. The issue is authentication. MCP has none built in, so the moment you expose a server outside your cluster, anyone who can reach the endpoint can use it.
+As we all know by now, MCP servers give AI agents access to tools. I do think the case for MCP servers still holds if you want a controlled, observable and secure environment. The issue is authentication. MCP has none built in, so the moment you expose a server outside your cluster, anyone who can reach the endpoint can use it.
 
 
 Most IdPs don't comply with the MCP auth specification out of the box and don't expose resource and authorization server metadata in a format an MCP client expects.
