@@ -131,7 +131,7 @@ kubernetes-mcp   ClusterIP   10.97.46.35   <none>        8080/TCP   1m
 
 Verify that the service is configured to use the MCP protocol.
 
-```shell {hl_lines=[17]}
+```shell {hl_lines=[14]}
 $ kubectl get svc kubernetes-mcp -n ai -oyaml
 
 apiVersion: v1
@@ -145,9 +145,6 @@ spec:
   - IPv4
   ipFamilyPolicy: SingleStack
   ports:
-  # If you're not using kmcp, make sure to define
-  # `appProtocol: agentgateway.dev/mcp` in your service manually
-  # kmcp sets this automatically
   - appProtocol: "kgateway.dev/mcp"
     name: http
     port: 8080
@@ -159,6 +156,9 @@ spec:
   ...
 
 ```
+
+> [!TIP]
+> If you're not using kmcp, set `appProtocol: agentgateway.dev/mcp` on your Service manually — AgentGateway won't recognize the backend without it.
 
 Then create an `AgentgatewayBackend` to register the MCP server with AgentGateway:
 
@@ -260,7 +260,8 @@ resource "authentik_group" "mcp" {
 }
 ```
 
-`client_credentials` isn't needed for the browser login flow. It's for machine-to-machine auth (e.g. service accounts) where there's no user involved. We'll use it later to walk through the token exchange without a browser.
+> [!NOTE]
+> `client_credentials` isn't needed for the browser login flow. It's for machine-to-machine auth (e.g. service accounts) where there's no user involved. We'll use it later to walk through the token exchange without a browser.
 
 ```hcl
 # outputs.tf
@@ -351,11 +352,6 @@ spec:
   hostnames:
     - mcp.example.com
   rules:
-  # if you are using browser-based MCP clients
-  # Make sure to add CORS filters
-  # Refer to the official docs for that
-
-  # Reference the backend from Step 1
   - backendRefs:
     - group: agentgateway.dev
       kind: AgentgatewayBackend
@@ -377,6 +373,9 @@ spec:
         type: PathPrefix
         value: /.well-known/oauth-authorization-server/mcp
 ```
+
+> [!WARNING]
+> If you're using browser-based MCP clients, make sure to add CORS filters to the route. Refer to the official AgentGateway docs for that.
 
 ## How the flow works
 
