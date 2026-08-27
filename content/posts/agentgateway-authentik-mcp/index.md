@@ -1,6 +1,6 @@
 +++
 date = '2026-08-26T00:00:00+01:00'
-draft = true
+draft = false
 title = 'Securing MCP Servers with AgentGateway and Authentik on Kubernetes'
 showTableOfContents = true
 tags = ["Authentication", "Kubernetes", "MCP", "Terraform", "AgentGateway", "AI"]
