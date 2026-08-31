@@ -140,7 +140,8 @@ spec:
     policy: sync
 ```
 
-For other DNS providers (CoreDNS, AdGuard, Cloudflare, etc.) refer to the [ExternalDNS provider list](https://kubernetes-sigs.github.io/external-dns/).
+> [!NOTE]
+> For other DNS providers (CoreDNS, AdGuard, Cloudflare, etc.) refer to the [ExternalDNS provider list](https://kubernetes-sigs.github.io/external-dns/).
 
 ---
 
@@ -151,8 +152,6 @@ The `Gateway` is the single entry point for all internal traffic. Three controll
 - Cilium LB-IPAM reads `io.cilium/lb-ipam-ips` to pin the assigned IP
 - Cilium L2 reads the `cilium.l2.announce` label to know it should ARP-announce that IP
 - ExternalDNS reads both `external-dns` annotations to register the hostname in PiHole
-
-The `tls` section references a wildcard certificate Secret for `*.your-domain.com`, issued by cert-manager via DNS-01 challenge. Because the cert comes from Let's Encrypt, remote devices trust it without any CA distribution. If you haven't set this up yet, refer to the [cert-manager DNS-01 docs](https://cert-manager.io/docs/configuration/acme/dns01/) before proceeding.
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -198,6 +197,9 @@ spec:
             # without needing a separate certificate per HTTPRoute
             name: your-domain-com-tls
 ```
+
+> [!IMPORTANT]
+> The `tls` section references a wildcard certificate Secret for `*.your-domain.com`, issued by cert-manager via DNS-01 challenge. Because the cert comes from Let's Encrypt, remote devices trust it without any CA distribution. If you haven't set this up yet, refer to the [cert-manager DNS-01 docs](https://cert-manager.io/docs/configuration/acme/dns01/) before proceeding.
 
 Verify the `Gateway` came up with the correct IP and that PiHole has the A record:
 
@@ -261,7 +263,7 @@ In the Tailscale admin console, navigate to **DNS**:
 2. Enter your PiHole IP
 3. Enable **Override local DNS**
 
-The override toggle is the part people miss. Adding the nameserver without overriding means Tailscale appends it to the resolver list, but your device still prefers its local resolver first.
+Adding the nameserver without overriding means Tailscale appends it to the resolver list, but your device still prefers its local resolver first.
 
 ---
 

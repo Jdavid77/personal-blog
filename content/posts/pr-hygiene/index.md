@@ -102,16 +102,17 @@ The `GithubAccessToken` generator mints a short-lived GitHub App token, and the 
 
 ## Step 2 - Setup the Collector
 
-Before proceeding, if you are using the OpenTelemetry Operator, make sure the default collector image is overridden to use the contrib distribution. The GitHub receiver is not part of the core build.
-
-```yaml
-# opentelemetry-operator Helm values
-values:
-  manager:
-    collectorImage:
-      repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib
-      tag: 0.159.0@sha256:4f4276c07cee9055f2ab630a86330243f85e208c388ee697bea2a44dab896c3f
-```
+> [!IMPORTANT]
+> If you are using the OpenTelemetry Operator, make sure the default collector image is overridden to use the contrib distribution. The GitHub receiver is not part of the core build.
+>
+> ```yaml
+> # opentelemetry-operator Helm values
+> values:
+>   manager:
+>     collectorImage:
+>       repository: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib
+>       tag: 0.159.0@sha256:4f4276c07cee9055f2ab630a86330243f85e208c388ee697bea2a44dab896c3f
+> ```
 
 Now deploy the collector. A few things worth noting in the config:
 
